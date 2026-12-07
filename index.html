@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>RL • Signal Lab</title>
+<style>
+:root{--bg:#080b18;--panel:#11182b;--line:rgba(143,164,255,.18);--muted:#94a3c7;--cyan:#42e8ff;--violet:#a78bfa;--pink:#ff65b8;--green:#55efb0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#20205a 0,transparent 38%),radial-gradient(ellipse at 90% 20%,#103d52 0,transparent 32%),var(--bg);color:#f4f7ff;font-family:Inter,system-ui,"Noto Sans Bengali",sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(120,145,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(120,145,255,.035) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent)}
+.wrap{width:min(760px,100%);margin:auto;padding:22px 15px 45px;position:relative}.brand{display:flex;align-items:center;gap:13px;margin:8px 0 24px}
+.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,#42e8ff,#7568ff 55%,#ff65b8);padding:1px;box-shadow:0 0 28px #7568ff55;animation:float 3s ease-in-out infinite}
+.logo svg{width:100%;height:100%;background:#0c1124;border-radius:16px;padding:9px}
+@keyframes float{50%{transform:translateY(-5px);box-shadow:0 0 38px #42e8ff66}}
+.brand h1{font-size:25px;letter-spacing:4px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:11px;letter-spacing:2px}
+.pill{margin-left:auto;border:1px solid #42e8ff55;color:var(--cyan);padding:7px 10px;border-radius:30px;font-size:10px;letter-spacing:1px}
+.panel{background:linear-gradient(145deg,rgba(22,30,54,.96),rgba(12,17,34,.96));border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 16px 45px #0003;backdrop-filter:blur(12px)}
+h2{font-size:15px;margin:0 0 16px;letter-spacing:.4px}.sub{color:var(--muted);font-size:12px;line-height:1.6}
+.field{margin:14px 0}.field label{display:block;color:#b9c5e7;font-size:12px;margin:0 0 8px}
+select,input{width:100%;background:#090f20;color:#f4f7ff;border:1px solid #344064;border-radius:12px;padding:13px 12px;font-size:14px;outline:none}
+select:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #42e8ff18}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.directions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.choice{position:relative}.choice input{position:absolute;opacity:0}.choice span{display:block;text-align:center;padding:12px 5px;border:1px solid #344064;border-radius:12px;background:#0a1021;color:#b9c5e7;font-size:12px;cursor:pointer}
+.choice input:checked+span{border-color:var(--cyan);color:var(--cyan);background:#42e8ff12;box-shadow:inset 0 0 18px #42e8ff0c}
+.primary{width:100%;border:0;border-radius:14px;padding:15px;background:linear-gradient(100deg,#42dff5,#8a77ff 55%,#e86bc1);color:#07101e;font-weight:850;font-size:14px;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 28px #766dff40;transition:.2s}
+.primary:active,.secondary:active{transform:scale(.98)}.notice{border-left:3px solid #ffbf69;padding:10px 12px;background:#ffbf6910;color:#d7c8a8;border-radius:7px;font-size:11px;line-height:1.6;margin-top:14px}
+#app{display:none}.login{max-width:420px;margin:8vh auto 0}.login .logo{margin:0 auto 15px}.login-title{text-align:center}.login-title h2{font-size:21px;margin-bottom:6px}.login-title p{margin:0 0 20px;color:var(--muted);font-size:12px}
+.signal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.count{font-size:11px;color:var(--cyan);border:1px solid #42e8ff44;border-radius:30px;padding:6px 9px}
+.signal{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:#0a1021;border:1px solid #273452;border-radius:13px;padding:12px;margin:9px 0;animation:appear .35s both}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.signal strong{font-size:13px}.signal small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.tag{font-size:11px;font-weight:800;letter-spacing:1px;padding:8px 11px;border-radius:9px;min-width:66px;text-align:center}
+.call{color:#55efb0;background:#55efb015;border:1px solid #55efb044}.put{color:#ff7eaa;background:#ff7eaa15;border:1px solid #ff7eaa44}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.secondary{border:1px solid #59668f;background:#151e36;color:#eaf0ff;border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:24px 8px;font-size:12px}.foot{text-align:center;color:#647394;font-size:10px;line-height:1.7;margin:22px 5px}
+@media(max-width:440px){.panel{padding:16px}.grid{gap:9px}.brand h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand">
+<div class="logo"><svg viewBox="0 0 40 40" fill="none" aria-label="RL logo"><path d="M5 29V10h11c6 0 9 3 9 8 0 4-2 6-6 7l7 4h-9l-6-4v4H5Zm6-10h5c2 0 3-1 3-2s-1-2-3-2h-5v4Z" fill="#42e8ff"/><path d="M26 10h7v17h-7z" fill="#a78bfa"/><path d="M25 30h10" stroke="#ff65b8" stroke-width="3" stroke-linecap="round"/></svg></div>
+<div><h1>RL</h1><p>FUTURE SIGNAL LAB</p></div><div class="pill">DEMO MODE</div>
+</header>
+
+<section id="login" class="panel login">
+<div class="login-title"><div class="logo"><svg viewBox="0 0 40 40" fill="none"><path d="M5 29V10h11c6 0 9 3 9 8 0 4-2 6-6 7l7 4h-9l-6-4v4H5Zm6-10h5c2 0 3-1 3-2s-1-2-3-2h-5v4Z" fill="#42e8ff"/><path d="M26 10h7v17h-7z" fill="#a78bfa"/><path d="M25 30h10" stroke="#ff65b8" stroke-width="3" stroke-linecap="round"/></svg></div><h2>সুরক্ষিত প্রবেশ</h2><p>RL Signal Lab খুলতে পাসওয়ার্ড দিন</p></div>
+<div class="field"><label for="password">পাসওয়ার্ড</label><input id="password" type="password" inputmode="numeric" placeholder="পাসওয়ার্ড লিখুন" maxlength="20"></div>
+<button class="primary" onclick="login()">প্রবেশ করুন</button><div id="loginError" class="sub" style="color:#ff7eaa;margin-top:10px"></div>
+<div class="notice">এটি একটি শিক্ষামূলক ডেমো। এখানে তৈরি সিগন্যাল কৃত্রিম; লাইভ মার্কেট ডেটা বা নির্ভরযোগ্য ট্রেডিং পরামর্শ নয়।</div>
+</section>
+
+<main id="app">
+<section class="panel">
+<h2>01 / মার্কেট কনফিগারেশন</h2>
+<div class="grid">
+<div class="field"><label for="market">মার্কেট</label><select id="market" onchange="updateFrames()"><option value="OTC">OTC মার্কেট</option><option value="REAL">রিয়েল মার্কেট</option><option value="ALL">সকল মার্কেট</option></select></div>
+<div class="field"><label for="asset">অ্যাসেট / পেয়ার</label><select id="asset"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>EUR/JPY</option><option>AUD/USD</option><option>USD/CAD</option><option>GBP/JPY</option><option>EUR/GBP</option><option>BTC/USD</option></select></div>
+</div>
+<div class="field"><label for="timeframe">টাইম ফ্রেম</label><select id="timeframe"></select></div>
+<h2 style="margin-top:22px">02 / ডিরেকশন</h2>
+<div class="directions">
+<label class="choice"><input type="radio" name="direction" value="ALL" checked><span>অল ডিরেকশন</span></label>
+<label class="choice"><input type="radio" name="direction" value="CALL"><span>CALL</span></label>
+<label class="choice"><input type="radio" name="direction" value="PUT"><span>PUT</span></label>
+</div>
+<div style="margin-top:19px"><button class="primary" onclick="generate()">সিগন্যাল জেনারেট করুন</button></div>
+<div class="notice">ডেমো সিগন্যালগুলো বর্তমান ঘড়ির সময় ধরে সাজানো হয়। প্রতিটির মধ্যে ৫–১০ মিনিট ব্যবধান রাখা হয়। এগুলো বাজার বিশ্লেষণ করে তৈরি হয় না।</div>
+</section>
+
+<section class="panel">
+<div class="signal-head"><h2 style="margin:0">03 / সিগন্যাল লিস্ট</h2><span id="signalCount" class="count">০ SIGNAL</span></div>
+<div id="signals" class="empty">এখনো কোনো ডেমো সিগন্যাল তৈরি হয়নি।</div>
+<div class="actions"><button class="secondary" onclick="copySignals()">কপি করুন</button><button class="secondary" onclick="downloadSignals()">TXT ডাউনলোড</button></div>
+<div id="actionMsg" class="sub" style="margin-top:10px"></div>
+</section>
+</main>
+<div class="foot">RL SIGNAL LAB · DEMONSTRATION INTERFACE<br>পাসওয়ার্ডটি শুধু এই HTML পেজের সাধারণ প্রবেশ-স্ক্রিন; এটি শক্তিশালী নিরাপত্তা ব্যবস্থা নয়।</div>
+</div>
+<script>
+let generated=[];
+function login(){
+ const p=document.getElementById('password').value;
+ if(p==='1122'){document.getElementById('login').style.display='none';document.getElementById('app').style.display='block';updateFrames();}
+ else document.getElementById('loginError').textContent='পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।';
+}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+function updateFrames(){
+ const market=document.getElementById('market').value, s=document.getElementById('timeframe');
+ const vals=market==='REAL'?['1 মিনিট']:market==='OTC'?['5 সেকেন্ড','10 সেকেন্ড','15 সেকেন্ড','30 সেকেন্ড','1 মিনিট']:['5 সেকেন্ড','10 সেকেন্ড','15 সেকেন্ড','30 সেকেন্ড','1 মিনিট'];
+ s.innerHTML=vals.map(v=>`<option>${v}</option>`).join('');
+}
+function generate(){
+ const market=document.getElementById('market').value, asset=document.getElementById('asset').value, tf=document.getElementById('timeframe').value;
+ const dir=document.querySelector('input[name="direction"]:checked').value;
+ const count=5+Math.floor(Math.random()*6), now=new Date(); generated=[];
+ let cursor=new Date(now.getTime()+60000);
+ for(let i=0;i<count;i++){
+   cursor=new Date(cursor.getTime()+(i===0?0:(5+Math.floor(Math.random()*6))*60000));
+   let d=dir==='ALL'?(Math.random()<.5?'CALL':'PUT'):dir;
+   generated.push({time:cursor.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),asset,market,tf,direction:d});
+ }
+ render();
+}
+function render(){
+ const host=document.getElementById('signals');
+ document.getElementById('signalCount').textContent=generated.length+' SIGNALS';
+ host.className='';
+ host.innerHTML=generated.map((s,i)=>`<div class="signal" style="animation-delay:${i*.055}s"><div><strong>${s.asset}</strong><small>${s.market} · ${s.tf} · ${s.time}</small></div><span class="tag ${s.direction==='CALL'?'call':'put'}">${s.direction}</span></div>`).join('');
+ document.getElementById('actionMsg').textContent='ডেমো সিগন্যাল তৈরি হয়েছে।';
+}
+function asText(){return generated.map((s,i)=>`${String(i+1).padStart(2,'0')}. ${s.time} | ${s.asset} | ${s.market} | ${s.tf} | ${s.direction}`).join('\n')+'\n\nDEMO ONLY — Not based on live market data.'}
+async function copySignals(){
+ if(!generated.length){document.getElementById('actionMsg').textContent='আগে সিগন্যাল জেনারেট করুন।';return}
+ try{await navigator.clipboard.writeText(asText());document.getElementById('actionMsg').textContent='সিগন্যাল কপি হয়েছে।'}
+ catch(e){document.getElementById('actionMsg').textContent='এই ব্রাউজারে কপি করা যায়নি।'}
+}
+function downloadSignals(){
+ if(!generated.length){document.getElementById('actionMsg').textContent='আগে সিগন্যাল জেনারেট করুন।';return}
+ const blob=new Blob([asText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='RL-demo-signals.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ document.getElementById('actionMsg').textContent='TXT ফাইল ডাউনলোড শুরু হয়েছে।';
+}
+updateFrames();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script>
+</body>
+</html>
